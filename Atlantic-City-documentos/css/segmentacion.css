@@ -1,0 +1,356 @@
+/* ==========================================
+   ATLANTIC CITY - SEGMENTACION DE CLIENTES
+========================================== */
+
+.seg-module {
+    --seg-navy: #142b49;
+    --seg-gold: #c6a15b;
+    --seg-border: #e2e8f0;
+    --seg-muted: #64748b;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    animation: segEntrada .35s ease;
+}
+
+@keyframes segEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ENCABEZADO */
+
+.seg-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 28px;
+    border-radius: 16px;
+    background: linear-gradient(
+        135deg,
+        #08182b,
+        #193b60
+    );
+    color: #ffffff;
+}
+
+.seg-eyebrow {
+    color: #d9b66e;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.seg-header h2 {
+    margin: 10px 0;
+    font-size: 26px;
+    color: #ffffff;
+}
+
+.seg-header p {
+    color: #cbd5e1;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* TARJETAS DE SEGMENTOS */
+
+.seg-cards {
+    display: grid;
+    grid-template-columns: repeat(
+        3,
+        minmax(0, 1fr)
+    );
+    gap: 16px;
+}
+
+.seg-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+
+    min-height: 155px;
+    padding: 22px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid var(--seg-color);
+    border-radius: 13px;
+
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .04);
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+}
+
+.seg-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, .10);
+}
+
+.seg-card.selected {
+    outline: 2px solid var(--seg-color);
+    background: #f8fafc;
+}
+
+.seg-card span {
+    font-size: 26px;
+}
+
+.seg-card small {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.seg-card strong {
+    color: var(--seg-color);
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+/* PANELES */
+
+.seg-panel {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px;
+
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .04);
+}
+
+.seg-panel h3 {
+    color: #142b49;
+    font-size: 17px;
+    margin: 0 0 22px;
+}
+
+.seg-panel p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 18px;
+}
+
+/* GRAFICO DE DISTRIBUCION */
+
+.seg-chart-row {
+    display: grid;
+    grid-template-columns: 100px 1fr 100px;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.seg-chart-row > span {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.seg-chart-row > strong {
+    color: #334155;
+    font-size: 12px;
+    text-align: right;
+}
+
+.seg-chart-track {
+    width: 100%;
+    height: 14px;
+    background: #edf1f6;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.seg-chart-bar {
+    height: 100%;
+    border-radius: 20px;
+    animation: segBarra .7s ease;
+    transition: width .4s ease;
+}
+
+@keyframes segBarra {
+    from {
+        max-width: 0;
+    }
+
+    to {
+        max-width: 100%;
+    }
+}
+
+/* BUSCADOR Y FILTROS */
+
+.seg-filters {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.seg-filters input,
+.seg-filters select {
+    padding: 12px 14px;
+    border: 1px solid #dbe2ea;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #142b49;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.seg-filters input {
+    flex: 1;
+    min-width: 0;
+}
+
+.seg-filters select {
+    min-width: 190px;
+}
+
+.seg-filters input:focus,
+.seg-filters select:focus {
+    border-color: #b58a32;
+    box-shadow: 0 0 0 3px rgba(181, 138, 50, .12);
+}
+
+/* TABLAS */
+
+.seg-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.seg-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.seg-table thead {
+    background: #142b49;
+    color: #ffffff;
+}
+
+.seg-table th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.seg-table td {
+    padding: 15px;
+    border-bottom: 1px solid #edf1f6;
+    color: #334155;
+}
+
+.seg-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.seg-table th:first-child {
+    border-radius: 7px 0 0 7px;
+}
+
+.seg-table th:last-child {
+    border-radius: 0 7px 7px 0;
+}
+
+/* ETIQUETAS DE CATEGORIA */
+
+.seg-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    background: #f1f5f9;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#seg-result-count {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .seg-cards {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+    }
+}
+
+@media (max-width: 600px) {
+    .seg-module {
+        gap: 16px;
+    }
+
+    .seg-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .seg-header h2 {
+        font-size: 21px;
+    }
+
+    .seg-cards {
+        gap: 10px;
+    }
+
+    .seg-card {
+        padding: 15px;
+        min-height: 135px;
+    }
+
+    .seg-card strong {
+        font-size: 28px;
+    }
+
+    .seg-panel {
+        padding: 16px;
+    }
+
+    .seg-filters {
+        flex-direction: column;
+    }
+
+    .seg-filters select {
+        width: 100%;
+    }
+
+    .seg-chart-row {
+        grid-template-columns: 65px 1fr 65px;
+        gap: 8px;
+    }
+
+    .seg-table {
+        min-width: 550px;
+    }
+}

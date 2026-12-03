@@ -1,0 +1,3 @@
+Abrir index.html con Live Server. Acceso administrativo: cuenta existente en auth.users y admin_users. El CRM se recuperó del ZIP anterior (HTML y CSS ausentes en atlanta.zip). Se conservan sus operaciones CRUD; revisar RLS antes de usar con datos reales. No se modificó Supabase. Las funciones de promoción automática deben estar instaladas. No se ha probado contra la base remota.
+
+Documentos: ejecutar los SQL de tipo_documento, función crear_cliente_desde_auth y unicidad compuesta antes de abrir el proyecto. Validaciones de formato académicas.
